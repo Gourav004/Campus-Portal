@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Campus Placement Portal Design System */
+
+@layer base {
+  /* Light theme (fallback) */
+  :root {
+    /* Campus Portal Light Theme */
+    --background: 0 0% 98%;
+    --foreground: 225 15% 8%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 225 15% 8%;
+    
+    --surface: 0 0% 96%;
+    --surface-foreground: 225 15% 8%;
+    
+    --primary: 25 95% 50%; /* Orange #ff7a00 */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 13% 91%;
+    --secondary-foreground: 225 15% 8%;
+    
+    --muted: 220 13% 91%;
+    --muted-foreground: 220 9% 46%;
+    
+    --accent: 25 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 25 95% 50%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 15% 8%;
+    
+    --radius: 1rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 50%), hsl(20 95% 55%));
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 50% / 0.1), hsl(20 95% 55% / 0.05));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(225 15% 8% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(225 15% 8% / 0.1), 0 2px 4px -2px hsl(225 15% 8% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(225 15% 8% / 0.1), 0 4px 6px -4px hsl(225 15% 8% / 0.1);
+    --shadow-glow: 0 0 20px hsl(25 95% 50% / 0.3);
+  }
+
+  /* Dark theme (default) */
+  .dark {
+    /* Campus Portal Dark Theme */
+    --background: 225 15% 4%; /* #0b0b0d near-black */
+    --foreground: 0 0% 100%;
+    
+    --card: 225 25% 9%; /* #0f1720 dark surface */
+    --card-foreground: 0 0% 100%;
+    
+    --surface: 225 25% 12%;
+    --surface-foreground: 0 0% 100%;
+    
+    --primary: 25 95% 50%; /* Orange #ff7a00 */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 225 15% 15%;
+    --secondary-foreground: 210 20% 75%; /* #bfc7cf muted text */
+    
+    --muted: 225 15% 15%;
+    --muted-foreground: 210 20% 75%;
+    
+    --accent: 25 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --success: 142 76% 36%; /* #16a34a */
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%; /* #ef4444 */
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 225 15% 15%;
+    --input: 225 15% 15%;
+    --ring: 25 95% 50%;
+    
+    --popover: 225 25% 9%;
+    --popover-foreground: 0 0% 100%;
+    
+    /* Dark Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 50%), hsl(20 95% 55%));
+    --gradient-surface: linear-gradient(180deg, hsl(225 25% 12%), hsl(225 25% 9%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 50% / 0.1), hsl(20 95% 55% / 0.05));
+    
+    /* Dark Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.1);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -4px hsl(0 0% 0% / 0.2);
+    --shadow-glow: 0 0 20px hsl(25 95% 50% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    @apply dark; /* Default to dark theme */
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  /* Custom component styles */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-orange-400 bg-clip-text text-transparent;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-sm bg-card/80 border border-border/50;
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .border-gradient-primary {
+    @apply relative after:absolute after:inset-0 after:rounded-[inherit] after:p-[1px] after:bg-gradient-to-r after:from-primary/30 after:to-orange-400/30 after:[-webkit-mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] after:[mask-composite:xor];
+  }
+
+  .border-gradient-subtle {
+    @apply relative after:absolute after:inset-0 after:rounded-[inherit] after:p-[1px] after:bg-gradient-to-r after:from-muted/50 after:to-accent/30 after:[-webkit-mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] after:[mask-composite:xor];
+  }
+
+  .job-card-gradient {
+    @apply bg-gradient-to-br from-card/95 to-muted/20 hover:from-primary/5 hover:to-orange-400/5 transition-all duration-300;
+  }
+
+  .match-score-high {
+    @apply bg-gradient-to-r from-emerald-500/10 to-green-500/10 text-emerald-400 border-emerald-500/30;
+  }
+
+  .match-score-medium {
+    @apply bg-gradient-to-r from-amber-500/10 to-orange-500/10 text-amber-400 border-amber-500/30;
+  }
+
+  .match-score-low {
+    @apply bg-gradient-to-r from-red-500/10 to-rose-500/10 text-red-400 border-red-500/30;
+  }
+
+  .bg-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-orange-400;
+  }
+  
+  /* Animation utilities */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
