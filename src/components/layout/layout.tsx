@@ -10,7 +10,7 @@ export function Layout({ children }: LayoutProps) {
   const { sidebarOpen } = useAppStore();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex">
       <Sidebar />
       <div className={`transition-all duration-200 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-0'}`}>
         <Navbar />
