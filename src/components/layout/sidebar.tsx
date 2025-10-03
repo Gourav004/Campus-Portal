@@ -127,7 +127,7 @@ export function Sidebar() {
                 <span className="text-white font-bold text-sm">CP</span>
               </div>
               <div>
-                <h2 className="text-sm font-semibold">Campus Portal</h2>
+                <h2 className="text-sm font-semibold">Career Setu</h2>
                 <p className="text-xs text-muted-foreground">Placement System</p>
               </div>
             </div>
