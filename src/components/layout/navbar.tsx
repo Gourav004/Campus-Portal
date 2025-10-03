@@ -54,7 +54,7 @@ export function Navbar() {
               <span className="text-white font-bold text-sm">CP</span>
             </div>
             <div className="hidden sm:block">
-              <h1 className="text-lg font-semibold gradient-text">Campus Portal</h1>
+              <h1 className="text-lg font-semibold gradient-text">Career Setu</h1>
               <p className="text-xs text-muted-foreground -mt-1">Placement Management</p>
             </div>
           </div>
